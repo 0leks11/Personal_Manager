@@ -11,6 +11,7 @@ Central modular kernel for a personal "life operating system".
 - Durable storage in SQL (inputs, decisions, module outputs, chunks).
 - Local vector index for RAG bootstrapping.
 - Agent endpoint that answers from indexed personal memory.
+- Telegram webhook adapter for channel-first capture.
 
 ## Architecture
 
@@ -48,11 +49,29 @@ curl -X POST http://127.0.0.1:8000/v1/ingest \
   }'
 ```
 
+## Telegram webhook (local)
+
+```bash
+curl -X POST http://127.0.0.1:8000/v1/channels/telegram/webhook \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "update_id": 1,
+    "message": {
+      "message_id": 10,
+      "date": 1710000000,
+      "chat": {"id": 111, "type": "private"},
+      "from": {"id": 222, "is_bot": false, "language_code": "ru"},
+      "text": "Встреча в пятницу в 19:00"
+    }
+  }'
+```
+
 ## Project tree
 
 ```text
 src/life_os/
   api/            # HTTP schemas + routes
+  channels/       # ingress adapters (Telegram now, others later)
   core/           # config, container, logging
   domain/         # pure contracts and models
   modules/        # pluggable business modules
