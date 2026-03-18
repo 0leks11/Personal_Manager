@@ -1,0 +1,8 @@
+{
+  "event": ["встреч", "event", "календар", "афиш", "when", "where"],
+  "finance": ["чек", "потрат", "budget", "долг", "счет", "finance"],
+  "wishlist": ["купить", "wishlist", "заказать", "ebay", "aliexpress"],
+  "idea": ["идея", "project", "стартап", "prototype"],
+  "skill": ["навык", "learning", "изуч", "курс"],
+  "journal": ["дневник", "thought", "сегодня"]
+}
